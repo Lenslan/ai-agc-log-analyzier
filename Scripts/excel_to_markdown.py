@@ -128,4 +128,6 @@ def main():
     excel_to_markdown(args.excel_file, args.output, args.sheet)
 
 if __name__ == '__main__':
+    import codecs
+    sys.stdout = codecs.getwriter('utf-8')(sys.stdout.buffer, 'strict')
     main()

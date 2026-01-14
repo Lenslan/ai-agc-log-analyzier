@@ -1,6 +1,6 @@
 ---
 name: wifi-log-analysis
-description: "解析 Wi‑Fi 芯片 RF 测试日志（灵敏度 / ACR / AACR），并与参考指标进行自动比对，输出按 band 与 path 维度的差距分析结果。适用于芯片验证、RF 调试与量产测试分析流程。不用于通用日志搜索或非 Wi‑Fi 测试数据。"
+description: "解析 Wi‑Fi 芯片 RF 测试日志（灵敏度 / ACR / AACR），并与参考指标进行自动比对，输出按 band 与 path 维度的差距分析结果。日志文件名包含time/sens/acr等关键词可用来识别。适用于芯片验证、RF 调试与量产测试分析流程。不用于通用日志搜索或非 Wi‑Fi 测试数据。"
 ---
 
 # Wi‑Fi Log Analysis Skill
@@ -41,6 +41,7 @@ description: "解析 Wi‑Fi 芯片 RF 测试日志（灵敏度 / ACR / AACR）�
   - MODE: 共有11a/11b/11g/11n/11ac/11ax 几种format
   - BW： 共有20MHz/40MHz/80MHz/160MHz 几种带宽
   - rate：MCS0-MCS11(或者6Mbps-54Mbps) 不同格式、带宽下会有不同
+  - 标准（dBm）： 忽略
 
 ---
 
@@ -111,7 +112,7 @@ description: "解析 Wi‑Fi 芯片 RF 测试日志（灵敏度 / ACR / AACR）�
   - `*.txt`
   - `*.xlsx`
 
-- 文件命名大致包含一下元素：
+- 文件命名大致包含以下元素之一：
 
 ```
 {sens|acr|aacr}_#{board_id}_{test_time}.{txt|excel}
@@ -172,8 +173,8 @@ aacr_#A12_20250107.txt
 - 自动识别测试类型（sens / acr / aacr）
 - 按 band / path / format / BW / rate / channel 结构化抽取数据
 - 加载 reference 目标指标
-- 逐行逐列的进行比对
-- 遍历所有format / BW / rate / channel 与 reference 目标指标进行比对
+- 逐行逐列的与 reference 目标指标进行比对
+- 如果测试结果中的频点在 reference 中找不到，那就取均值来作为 reference 的目标指标
 
 ### 输出能力
 
